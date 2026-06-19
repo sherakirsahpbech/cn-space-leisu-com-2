@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>雷速 · 站点导读</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f7f8fa;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #1e1e2a;
+      line-height: 1.6;
+      padding: 2rem 1rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .page {
+      max-width: 768px;
+      width: 100%;
+    }
+
+    /* hero */
+    .hero {
+      margin-bottom: 3rem;
+      text-align: left;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #12121c;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero .sub {
+      font-size: 1rem;
+      color: #4a4a5e;
+      border-left: 3px solid #b0b7c9;
+      padding-left: 1.2rem;
+      margin-top: 0.3rem;
+    }
+
+    /* 可信说明短块 */
+    .note-cred {
+      background: #ffffffd9;
+      backdrop-filter: blur(2px);
+      border-radius: 20px;
+      padding: 1.4rem 1.6rem;
+      margin-bottom: 2.4rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+      border: 1px solid #eaecf0;
+      font-size: 0.95rem;
+      color: #2c2c3a;
+    }
+
+    .note-cred strong {
+      font-weight: 550;
+      color: #1b1b2b;
+    }
+
+    .note-cred a {
+      color: #1e2b4f;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      text-decoration-color: #9ba5bc;
+      font-weight: 500;
+    }
+
+    .note-cred a:hover {
+      text-decoration-color: #1e2b4f;
+    }
+
+    /* 卡片集群 */
+    .card-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.6rem;
+      margin-bottom: 3rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 1.6rem 1.8rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+      border: 1px solid #e9ebf0;
+      transition: box-shadow 0.15s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 6px 18px rgba(0,0,0,0.03);
+    }
+
+    .card h2 {
+      font-size: 1.3rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: #11111c;
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .card h2 span {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: #bcc3d6;
+      border-radius: 10px;
+      margin-right: 0.2rem;
+    }
+
+    .card p, .card li {
+      font-size: 0.96rem;
+      color: #2e2e3f;
+    }
+
+    .card ul {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 0.3rem;
+    }
+
+    .card ul li {
+      padding: 0.3rem 0 0.3rem 1.2rem;
+      position: relative;
+    }
+
+    .card ul li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: #aab2c9;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #f0f2f7;
+      padding: 0.15rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 450;
+      color: #2b2b40;
+      letter-spacing: 0.3px;
+      margin-top: 0.5rem;
+    }
+
+    .faq-mini {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 1.6rem 1.8rem;
+      border: 1px solid #e9ebf0;
+      margin-bottom: 1.8rem;
+    }
+
+    .faq-mini h3 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #171728;
+      margin-bottom: 0.8rem;
+    }
+
+    .faq-item {
+      padding: 0.54rem 0;
+      border-bottom: 1px solid #f0f1f5;
+    }
+
+    .faq-item:last-child {
+      border-bottom: 0;
+    }
+
+    .faq-q {
+      font-weight: 500;
+      color: #1f1f30;
+      margin-bottom: 0.2rem;
+    }
+
+    .faq-a {
+      color: #4a4a5e;
+      font-size: 0.92rem;
+    }
+
+    .footer-note {
+      margin-top: 1.2rem;
+      font-size: 0.85rem;
+      color: #77778b;
+      border-top: 1px solid #e1e4ec;
+      padding-top: 1.8rem;
+      text-align: left;
+    }
+
+    .inline-link {
+      color: #1e2b4f;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      text-decoration-color: #b9c0d3;
+    }
+
+    .inline-link:hover {
+      text-decoration-color: #1f2c50;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 1.4rem 0.8rem;
+      }
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .card {
+        padding: 1.2rem 1.2rem;
+      }
+      .note-cred {
+        padding: 1rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <!-- hero -->
+  <div class="hero">
+    <h1>雷速 · 站点说明</h1>
+    <div class="sub">信息卡片式导览 · 基于明确用途与可信视角</div>
+  </div>
+
+  <!-- 可信说明 ｜ 自然引入链接 -->
+  <div class="note-cred">
+    <strong>关于这个站点</strong> —— 这里所介绍的资源来自一个持续维护的线上索引，
+    日常更新与结构整理均围绕<strong>信息透明度</strong>展开。
+    如果你希望直接了解该索引的完整内容，可以访问
+    <a href="https://cn-space-leisu.com">雷速</a>。
+    下面的卡片摘要可以帮助你快速建立认知轮廓，所有描述均基于站点实际呈现的内容归纳。
+  </div>
+
+  <!-- 卡片区域 -->
+  <div class="card-grid">
+
+    <div class="card">
+      <h2><span></span>主要用途</h2>
+      <p>
+        「雷速」定位为分类信息与工具索引页面，将分散的网络资源按功能与领域整理为清单式入口。
+        用途上偏向辅助查找、快速定位特定类别，不包含用户生成内容或交互式社区。
+        页面结构以简洁列表为主，减少无关干扰，适合需要直接获取链接指向的场景。
+      </p>
+      <div class="tag">分类 · 索引 · 工具</div>
+    </div>
+
+    <div class="card">
+      <h2><span></span>适合人群</h2>
+      <ul>
+        <li>习惯通过整理清单探索网络资源的普通使用者</li>
+        <li>对特定领域（如开发、设计、信息查询）有持续查找需求的人</li>
+        <li>偏好轻量、无广告推介的内容组织方式</li>
+        <li>希望减少逐个搜索时间、通过汇聚页面一站浏览相关链接的用户</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><span></span>内容特点与边界</h2>
+      <p>
+        站点内容均来自可公开访问的第三方来源，整理者仅做归类与简述，不修改原始材料。
+        每个条目均附有指向源站的链接，不存储文件或数据。雷速本身不提供付费服务、
+        会员系统或个性化推荐，也不对第三方站点的可用性、准确性作保证。
+        页面定期核对链接状态，但部分外部变动可能存在延迟。
+      </p>
+    </div>
+  </div>
+
+  <!-- FAQ摘要 -->
+  <div class="faq-mini">
+    <h3>常见疑问摘要</h3>
+    <div class="faq-item">
+      <div class="faq-q">站点内容是否持续更新？</div>
+      <div class="faq-a">维护者会按批次对链接与分类进行核对，主要依据外部站点的变化幅度调整。非实时更新，但会保持合理的周期。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">我可以推荐新的分类或链接吗？</div>
+      <div class="faq-a">目前索引的扩充主要基于维护者的主动收集，暂不开放直接提交入口。不过雷速的说明页（即你现在看到的页面）提供了最基本的联络脉络，你可以通过站点找到对应渠道。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">为什么叫「雷速」？</div>
+      <div class="faq-a">命名取自对信息传递效率的比喻，并非指速度测试或技术指标。该名称仅作为站点标识使用。</div>
+    </div>
+  </div>
+
+  <!-- 自然段落，再次出现链接，但文本严格为「雷速」 -->
+  <p style="font-size:0.95rem; color:#3b3b50; line-height:1.7; margin-bottom:0.2rem;">
+    若你希望进一步查看完整的分类索引与链接集合，可以直接浏览
+    <a href="https://cn-space-leisu.com" class="inline-link">雷速</a>。
+    该页面以列表形式呈现，没有多余的追踪脚本或注册要求，适合直接使用。
+  </p>
+  <p style="font-size:0.9rem; color:#5d5d72; margin-top:0.6rem;">
+    以上说明基于当前可访问的公开版本整理（页面结构、分类数量可能随维护周期微调）。
+  </p>
+
+  <!-- 极简页脚 -->
+  <div class="footer-note">
+    内容索引 · 信息卡片版本
+  </div>
+</div>
+</body>
+</html>
